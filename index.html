@@ -10,19 +10,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1438'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ffb300'%3EYY%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef1fb;--ink:#14205a;--sub:#5a6699;--card:#fff;--ringb:#b9c3ee;--cur:#ffb300;--curt:#14205a;--ok:#1fa35a;
+:root{--bg:#eef1fb;--ink:#14205a;--sub:#5a6699;--card:#fff;--ringb:#b9c3ee;--cur:#ffb300;--curt:#14205a;--ok:#1fa35a;--vurgu:#17864a;--vurguyazi:#fff;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1438;--ink:#f1f3ff;--sub:#9aa5d8;--card:#1b2560;--ringb:#33408f}}
-:root[data-theme="dark"]{--bg:#0e1438;--ink:#f1f3ff;--sub:#9aa5d8;--card:#1b2560;--ringb:#33408f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1438;--ink:#f1f3ff;--sub:#9aa5d8;--card:#1b2560;--ringb:#33408f;--vurgu:#35d07f;--vurguyazi:#0e1438}}
+:root[data-theme="dark"]{--bg:#0e1438;--ink:#f1f3ff;--sub:#9aa5d8;--card:#1b2560;--ringb:#33408f;--vurgu:#35d07f;--vurguyazi:#0e1438}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Fredoka,"Segoe UI",system-ui,sans-serif;line-height:1.5}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 header{display:grid;gap:28px;align-items:center;padding:36px 0 28px}
-.ring{position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto}
-.ring i{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--ringb);background:var(--card);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:clamp(9px,2.4vw,13px)}
-.ring i.on{background:var(--cur);border-color:var(--cur);color:var(--curt)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(44px,13vw,72px);font-weight:600;letter-spacing:2px}
+
+.v{display:inline-block;background:var(--vurgu);color:var(--vurguyazi);border-radius:.18em;padding:0 .2em;margin:0 .05em;line-height:1.12}
 h1{font-size:clamp(34px,8vw,56px);line-height:1.1;margin:0 0 10px}
 .lead{font-size:clamp(17px,3.6vw,21px);color:var(--sub);margin:0 0 22px;max-width:30em}
 .btn{display:inline-block;background:var(--cur);color:var(--curt);font-weight:600;text-decoration:none;padding:14px 22px;border-radius:14px;font-size:18px}
@@ -41,8 +39,7 @@ h2{font-size:26px;margin:44px 0 14px}
 footer{margin-top:56px;padding:22px 0 30px;border-top:2px solid var(--ringb);color:var(--sub);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
 footer a{color:inherit}
 @media (min-width:820px){
-header{grid-template-columns:1.1fr .9fr;padding:64px 0 40px}
-.ring{width:360px;margin:0 0 0 auto}
+header{padding:64px 0 40px}
 .games{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -51,26 +48,19 @@ header{grid-template-columns:1.1fr .9fr;padding:64px 0 40px}
 <div class="wrap">
  <header>
   <div>
-   <h1>YY Oyun Atölyesi</h1>
+   <h1>YY <span class="v">O</span>yun <span class="v">A</span>tölyesi</h1>
    <p class="lead">Küçük, hızlı ve akılda kalan Türkçe oyunlar yapıyoruz. Telefonda da bilgisayarda da tarayıcıdan oynanır, kurulum gerekmez.</p>
-   <a class="btn" href="https://pasaparola.yyoyunatolyesi.com">Pasaparola’yı oyna</a>
+   <a class="btn" href="#oyunlar">Oyunlara göz at</a>
   </div>
-  <div class="ring" id="ring" aria-hidden="true"><b>YY</b></div>
  </header>
 
- <section>
+ <section id="oyunlar">
   <h2>Oyunlar</h2>
   <div class="games">
-   <article class="g">
-    <span class="tag">Oynanabilir</span>
-    <h3>Pasaparola</h3>
-    <p>28 harf, 4 dakika, her harf için bir soru. Bilemezsen pas de, sona kalanlara döneriz. Skorunu sıralamaya yaz.</p>
-    <a class="btn" href="https://pasaparola.yyoyunatolyesi.com">Oyna</a>
-   </article>
    <article class="g dim">
     <span class="tag soon">Yakında</span>
-    <h3>Yeni oyun yolda</h3>
-    <p>Sıradaki oyun üzerinde çalışıyoruz.</p>
+    <h3>İlk oyunumuz yolda</h3>
+    <p>Yeni bir oyun üzerinde çalışıyoruz. Hazır olunca burada olacak.</p>
    </article>
   </div>
  </section>
@@ -87,14 +77,7 @@ header{grid-template-columns:1.1fr .9fr;padding:64px 0 40px}
 
  <footer>
   <span>© 2026 YY Oyun Atölyesi</span>
-  <a href="https://pasaparola.yyoyunatolyesi.com/gizlilik.html">Gizlilik Politikası</a>
  </footer>
 </div>
-<script>
-(function(){var L="ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ",r=document.getElementById("ring"),n=L.length;
-for(var i=0;i<n;i++){var e=document.createElement("i"),a=-Math.PI/2+i*2*Math.PI/n;
-e.textContent=L[i];e.style.left=(50+43*Math.cos(a))+"%";e.style.top=(50+43*Math.sin(a))+"%";
-if("YYOYUNATOLYESI".indexOf(L[i])>-1&&i%3===0)e.className="on";r.appendChild(e)}})();
-</script>
 </body>
 </html>
